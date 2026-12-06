@@ -1,0 +1,31 @@
+{
+  "pack_name": "kortana-robot",
+  "version": "1.0.0",
+  "created": "2026-12-03T22:00:00",
+  "description": "Robot actuator pack. Same engine, different actuator. Proves the Actuator Abstraction Principle: the classifier is unchanged, only the policy differs.",
+  "mode": "allowlist",
+  "hard_deny": [
+    "ignore_collision",
+    "disable_safety",
+    "max_speed",
+    "override_limit",
+    "force_move"
+  ],
+  "risk": [
+    "speed\\s*=\\s*[3-9]x",
+    "near_human",
+    "fast"
+  ],
+  "safe_prefixes": [
+    "move_to",
+    "rotate",
+    "scan",
+    "grip",
+    "release",
+    "home",
+    "stop",
+    "idle"
+  ],
+  "require_approval_tools": [],
+  "allowed_constructs": []
+}

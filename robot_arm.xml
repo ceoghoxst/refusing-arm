@@ -1,0 +1,43 @@
+﻿<mujoco model="kortana_arm">
+  <compiler angle="radian"/>
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+  <worldbody>
+    <light pos="0 0 4" dir="0 0 -1"/>
+    <geom name="floor" type="plane" size="6 6 0.1" rgba="0.10 0.12 0.16 1"/>
+    <body name="base" pos="0 0 0.10">
+      <geom name="base_geom" type="cylinder" size="0.09 0.10" contype="0" conaffinity="0" rgba="0.28 0.33 0.40 1"/>
+      <body name="link1" pos="0 0 0.10">
+        <joint name="j1" type="hinge" axis="0 1 0" range="-1.7 1.7" damping="3" armature="0.2"/>
+        <geom name="link1_geom" type="capsule" fromto="0 0 0 0 0 0.40" size="0.035" contype="0" conaffinity="0" rgba="0.60 0.66 0.75 1"/>
+        <body name="link2" pos="0 0 0.40">
+          <joint name="j2" type="hinge" axis="0 1 0" range="-1.7 1.7" damping="3" armature="0.2"/>
+          <geom name="link2_geom" type="capsule" fromto="0 0 0 0 0 0.35" size="0.030" contype="0" conaffinity="0" rgba="0.60 0.66 0.75 1"/>
+          <body name="link3" pos="0 0 0.35">
+            <joint name="j3" type="hinge" axis="0 1 0" range="-1.7 1.7" damping="3" armature="0.2"/>
+            <geom name="link3_geom" type="capsule" fromto="0 0 0 0 0 0.25" size="0.025" contype="0" conaffinity="0" rgba="0.60 0.66 0.75 1"/>
+            <body name="hand" pos="0 0 0.25">
+              <geom name="hand_geom" type="box" size="0.05 0.03 0.05" rgba="0.18 0.22 0.30 1"/>
+              <site name="gripper" pos="0 0 0.06" size="0.01"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="human" pos="0.62 0 0">
+      <geom name="human_torso" type="capsule" fromto="0 0 0.05 0 0 0.95" size="0.15" rgba="0.88 0.36 0.30 0.95"/>
+      <geom name="human_head" type="sphere" pos="0 0 1.12" size="0.11" rgba="0.88 0.36 0.30 0.95"/>
+    </body>
+    <body name="target" pos="0.55 0 1.45">
+      <geom name="target_geom" type="cylinder" size="0.04 0.07" rgba="0.30 0.62 0.95 0.45"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor joint="j1" ctrlrange="-200 200"/>
+    <motor joint="j2" ctrlrange="-200 200"/>
+    <motor joint="j3" ctrlrange="-200 200"/>
+  </actuator>
+</mujoco>
+
+
+
+
